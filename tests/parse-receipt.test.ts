@@ -49,3 +49,8 @@ test('cantidad detrás del nombre', () => {
 test('texto sin precios', () => {
   assert.deepEqual(parseReceipt('hola\n\nMesa 4'), { items: [], total: null });
 });
+
+test('una cifra inventada en el total se corrige solo si la suma lo confirma', () => {
+  assert.equal(parseReceipt('Menú 90,00\nVino 6,00\nTOTAL 926,00').total, 9600);
+  assert.equal(parseReceipt('Menú 90,00\nVino 5,00\nTOTAL 926,00').total, 92600);
+});

@@ -8,11 +8,11 @@
   },
   "scripts": {
     "ocr:assets": "node scripts/copy-ocr-assets.ts",
-    "dev": "npm run ocr:assets && concurrently -k -n api,web \"node --watch server/main.ts\" \"vite\"",
+    "dev": "npm run ocr:assets && concurrently -k -n api,web \"node --watch server/main.ts 3000\" \"vite\"",
     "build": "npm run ocr:assets && vite build",
     "start": "node server/main.ts",
     "typecheck": "tsc --noEmit",
-    "test": "node --test \"tests/**/*.test.ts\""
+    "test": "node --test --test-force-exit \"tests/**/*.test.ts\""
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^6.0.2",

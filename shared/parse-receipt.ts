@@ -52,6 +52,12 @@ function parseItem(rest: string, prices: number[]): NewItem | null {
   return { name, qty: Math.max(1, qty), cents };
 }
 
+/** El OCR a veces inventa una cifra (96,00 → 926,00). ¿Sale `expected` al quitar una? */
+const hasExtraDigit = (read: number, expected: number) => {
+  const digits = String(read);
+  return [...digits].some((_, i) => digits.slice(0, i) + digits.slice(i + 1) === String(expected));
+};
+
 export function parseReceipt(text: string): ParsedReceipt {
   const items: NewItem[] = [];
   let total: number | null = null;
@@ -69,5 +75,7 @@ export function parseReceipt(text: string): ParsedReceipt {
     const item = parseItem(rest, prices);
     if (item) items.push(item);
   }
+  const sum = items.reduce((s, i) => s + i.cents, 0);
+  if (total !== null && total !== sum && hasExtraDigit(total, sum)) total = sum;
   return { items, total };
 }
